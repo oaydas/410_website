@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShiftLocal — Ann Arbor's Shift Marketplace
+
+A local shift marketplace where Ann Arbor small businesses can post open shifts and local workers can claim them for hourly pay. Think Uber/DoorDash for temporary labor shifts.
+
+Built for **ENTR 410** at the University of Michigan.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route                    | Description                          |
+| ------------------------ | ------------------------------------ |
+| `/`                      | Landing page                         |
+| `/shifts`                | Browse open shifts (with filters)    |
+| `/shifts/[id]`           | Shift detail with claim button       |
+| `/worker/signup`         | Worker registration form             |
+| `/worker/profile`        | Worker profile (mock: Jordan Rivera) |
+| `/worker/dashboard`      | Worker dashboard with stats & shifts |
+| `/business/signup`       | Business registration form           |
+| `/business/profile`      | Business profile (mock: Zingerman's) |
+| `/business/dashboard`    | Business dashboard with management   |
+| `/business/post-shift`   | Post a new shift form                |
 
-## Learn More
+## Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- **Browse & Claim Shifts** — Workers filter and claim shifts instantly
+- **Trust & Safety** — Reliability scores, ratings, verification badges
+- **Escrow Payments** — Payment held until shift completion confirmation
+- **No-Show Penalties** — Workers penalized for no-shows (>3 = suspension)
+- **Non-Payment Penalties** — Businesses penalized for non-payment (>2 = suspension)
+- **Dispute Resolution** — Placeholder flow for resolving disagreements
+- **Ratings & Reviews** — Two-way feedback after every shift
+- **Mobile Responsive** — Works on all screen sizes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Lucide React** (icons)
+- Mock data (no database)
 
-## Deploy on Vercel
+## Mock Data
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All data is in `src/lib/mockData.ts` with realistic Ann Arbor businesses:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Zingerman's Deli
+- Literati Bookstore
+- Blank Slate Creamery
+- Bivouac
+- Frita Batidos
