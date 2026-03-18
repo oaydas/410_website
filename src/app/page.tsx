@@ -11,6 +11,7 @@ import {
   Zap,
   CheckCircle2,
   ArrowRight,
+  Tag,
 } from "lucide-react";
 
 const stats = [
@@ -57,7 +58,7 @@ const steps = [
   {
     num: "2",
     title: "Browse or Post",
-    desc: "Workers browse open shifts. Businesses post shifts with details, pay, and requirements.",
+    desc: "Workers browse open shifts. Businesses post shifts for just $1 per listing.",
     forWorker: true,
   },
   {
@@ -196,6 +197,52 @@ export default function Home() {
                 <p className="text-sm text-muted leading-relaxed">{s.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="bg-surface py-16 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-700 rounded-full px-4 py-1.5 text-sm font-medium mb-6">
+              <Tag className="w-4 h-4" />
+              Simple Pricing
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              Post a Shift for Just{" "}
+              <span className="text-primary">$1</span>
+            </h2>
+            <p className="mt-4 text-lg text-muted max-w-xl mx-auto">
+              No subscriptions, no hidden fees. Each shift listing costs just $1
+              — that&apos;s it. Workers browse and claim shifts for free.
+            </p>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+              <div className="bg-white rounded-xl p-5 border border-slate-200">
+                <div className="text-3xl font-bold text-primary">$1</div>
+                <div className="text-sm font-medium text-slate-900 mt-1">Per Listing</div>
+                <div className="text-xs text-muted mt-1">For businesses posting shifts</div>
+              </div>
+              <div className="bg-white rounded-xl p-5 border border-slate-200">
+                <div className="text-3xl font-bold text-secondary">Free</div>
+                <div className="text-sm font-medium text-slate-900 mt-1">For Workers</div>
+                <div className="text-xs text-muted mt-1">Browse and claim shifts at no cost</div>
+              </div>
+              <div className="bg-white rounded-xl p-5 border border-slate-200">
+                <div className="text-3xl font-bold text-slate-900">$0</div>
+                <div className="text-sm font-medium text-slate-900 mt-1">No Monthly Fees</div>
+                <div className="text-xs text-muted mt-1">Pay only when you post</div>
+              </div>
+            </div>
+            <div className="mt-8">
+              <Link
+                href="/business/post-shift"
+                className="inline-flex items-center justify-center gap-2 bg-primary text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-primary-dark transition-colors"
+              >
+                Post Your First Shift — $1
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -99,7 +99,7 @@ export default function PostShiftPage() {
     e.preventDefault();
     setSubmitted(true);
     alert(
-      "Shift posted successfully! Workers will be able to claim it immediately."
+      "Shift posted successfully! $1.00 listing fee charged. Workers will be able to claim it immediately."
     );
   };
 
@@ -383,15 +383,28 @@ export default function PostShiftPage() {
             </div>
           </section>
 
-          {/* 6. Payment Notice */}
+          {/* 6. Listing Fee & Payment Notice */}
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <div className="flex items-start gap-3">
+              <DollarSign className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="text-sm text-slate-700">
+                <p className="font-medium text-slate-900">Listing Fee: $1.00</p>
+                <p className="mt-1 text-slate-600">
+                  A flat <span className="font-semibold">$1.00 listing fee</span> will
+                  be charged when this shift is posted. No subscriptions or hidden fees.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {estimatedTotal > 0 && (
             <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
               <div className="flex items-start gap-3">
                 <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div className="text-sm text-slate-700">
-                  <p className="font-medium text-slate-900">Payment Notice</p>
+                  <p className="font-medium text-slate-900">Escrow Payment</p>
                   <p className="mt-1 text-slate-600">
-                    The estimated payment of{" "}
+                    The estimated worker payment of{" "}
                     <span className="font-semibold text-emerald-600">
                       ${estimatedTotal.toFixed(2)}
                     </span>{" "}
@@ -488,7 +501,7 @@ export default function PostShiftPage() {
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-semibold hover:bg-primary-dark transition-colors"
             >
               <CheckCircle2 className="w-4 h-4" />
-              Post Shift
+              Post Shift — $1.00
             </button>
           </div>
         </form>

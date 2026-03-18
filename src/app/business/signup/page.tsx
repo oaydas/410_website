@@ -165,10 +165,18 @@ export default function BusinessSignupPage() {
             </label>
           </section>
 
-          <p className="flex items-center gap-2 text-sm text-slate-600">
-            <CreditCard className="w-4 h-4 text-primary shrink-0" />
-            You&apos;ll be asked to add a payment method before posting your first shift.
-          </p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+            <h2 className="text-lg font-semibold text-slate-900 flex items-center gap-2">
+              <CreditCard className="w-5 h-5 text-primary" />
+              Pricing
+            </h2>
+            <p className="text-sm text-slate-600">
+              Posting a shift costs just <span className="font-semibold text-slate-900">$1.00 per listing</span>. No subscriptions, no monthly fees — you only pay when you post.
+            </p>
+            <p className="flex items-center gap-2 text-sm text-slate-500">
+              You&apos;ll be asked to add a payment method before posting your first shift.
+            </p>
+          </div>
 
           <button type="submit"
             className="w-full py-3.5 px-4 rounded-lg bg-primary hover:bg-primary-dark text-white font-semibold transition-colors flex items-center justify-center gap-2">
